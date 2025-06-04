@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
 const Read = () => {
-  // State to store the list of users
+ 
   const [users, setUsers] = useState([]);
   
-  // State to manage the inputs for creating a new user
+  
   const [newName, setNewName] = useState('');
 
   const [isActive, setIsActive] = useState(false);
@@ -32,48 +32,48 @@ const Read = () => {
       
       setNewName('');
       setIsActive(false);
-      fetchUsers();  // Refresh the list of users
+      fetchUsers();  
     } catch (error) {
       console.error("Error creating user:", error);
     }
   };
 
-  // Function to delete a user by ID
+
   const handleDeleteUser = async (id) => {
     try {
       await axios.delete(`${'https://6792230fcf994cc68048d81c.mockapi.io/Data'}/${id}`);
-      fetchUsers();  // Refresh the user list after deletion
+      fetchUsers();
     } catch (error) {
       console.error("Error deleting user:", error);
     }
   };
 
-  // Function to toggle the 'Active' status of a user
+ 
   const handleToggleActiveStatus = async (id, currentStatus) => {
     try {
-      const newStatus = !currentStatus;  // Flip the current status
+      const newStatus = !currentStatus;  
       await axios.put(`${'https://6792230fcf994cc68048d81c.mockapi.io/Data'}/${id}`, { check: newStatus });
-      fetchUsers();  // Refresh the user list after updating
+      fetchUsers(); 
     } catch (error) {
       console.error("Error updating user status:", error);
     }
   };
 
-  // Function to clear all users
+
   const handleClearAllUsers = async () => {
     const confirmClear = window.confirm("Are you sure you want to delete all users?");
     if (!confirmClear) return;
 
     try {
-      // Loop through all users and delete them
+    
       await Promise.all(users.map(user => axios.delete(`https://6792230fcf994cc68048d81c.mockapi.io/Data/${user.id}`)));
-      setUsers([]);  // Clear the state immediately after deletion
+      setUsers([]);  
     } catch (error) {
       console.error("Error clearing all users:", error);
     }
   };
 
-  // Fetch users when the component mounts
+  
   useEffect(() => {
     fetchUsers();
   }, []);
@@ -100,17 +100,11 @@ const Read = () => {
         </button>
       </div>
 
-      {/* User List */}
+    
       <h2 className="text-2xl font-semibold mb-6">Search List</h2>
     <div className="overflow-x-auto max-w-full bg-white rounded-md shadow-md">
   <table className="min-w-full table-auto divide-y divide-gray-200">
-    {/* <thead className="bg-gray-50">
-      <tr>
-        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Active</th>
-        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-      </tr>
-    </thead> */}
+  
     <div className="divide-y divide-gray-200">
       
       {users.map((user) => (
@@ -139,7 +133,7 @@ const Read = () => {
 </div>
 
 
-      {/* Clear All Button */}
+      
       {users.length > 0 && (
         <div className="mt-6">
           <button
